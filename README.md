@@ -1,1 +1,1 @@
-# reward-capsule_hinaooy
+# reward-capsule
