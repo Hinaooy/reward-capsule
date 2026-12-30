@@ -100,6 +100,25 @@ body:not([data-season=classic]) .logo b{-webkit-text-stroke-color:var(--ink);tex
 body:not([data-season=classic]) .logo b:nth-child(n+3){color:var(--b)}
 body:not([data-season=classic]) h1+p{color:var(--ink)}
 .due{display:inline-block;background:var(--soft,#fff0cf);border-radius:99px;padding:.25rem .9rem;font-size:.95rem}
+.snd{flex-wrap:wrap}
+dialog{width:min(92vw,28rem);max-height:85vh;overflow:auto;border:3px solid var(--line);border-radius:1.8rem;padding:1.2rem;background:var(--card);color:var(--ink)}
+dialog::backdrop{background:#2b1500aa}
+details{margin-top:.6rem;padding:.6rem .9rem;border-radius:1.1rem;background:var(--soft,#fff0cf)}summary{cursor:pointer}details p{font-size:.92rem}
+dialog.tour{width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;border-radius:0;background:transparent;overflow:hidden}
+dialog.tour::backdrop{background:transparent}
+.spot{position:fixed;border:3px solid #fff;border-radius:1.4rem;box-shadow:0 0 0 200vmax #2b150099;pointer-events:none;transition:all .25s}
+.tip{position:fixed;left:0;right:0;margin:auto;width:min(90vw,22rem);padding:1rem;text-align:center;background:var(--card);border:3px solid var(--line);border-radius:1.6rem}
+.tip button:not(.q){padding:.4rem 1.1rem}
+.key{font-weight:900;color:#d6330a;background:linear-gradient(#0000 60%,#ffe066 60%)}
+body[data-season=winter] .key{color:#1763b0;background:linear-gradient(#0000 60%,#cde7ff 60%)}
+.snd button[aria-label]:not([aria-pressed]){width:2.1rem;height:1.95rem;padding:0;border-radius:50%;align-self:center;flex:none;line-height:1}
+.snd select{box-shadow:0 3px 0 var(--sh);border:0;cursor:pointer}
+.tabs{display:flex;gap:.6rem;margin-top:1rem}.tabs button{flex:1;margin:0}.tabs button[aria-pressed=false]{background-color:var(--card);opacity:.8}
+[data-present] .cap::after{content:'🎀';position:absolute;left:-1rem;top:2.75rem;width:8rem;height:4.5rem;font-size:4.5rem;line-height:4.5rem;text-align:center;transform:scaleX(1.35);transition:opacity .4s;background:linear-gradient(#0000 42%,#ff86ab 42%,#e53970 59%,#0000 59%) center/4.45rem 100% no-repeat}
+.opening[data-present] .cap::after,.shatter[data-present] .cap::after{opacity:0}
+button.small,.tabs button{font-size:.88rem;padding:.35rem .9rem;box-shadow:0 3px 0 var(--sh)}
+.tabs{justify-content:center}.tabs button{flex:0 0 auto;width:auto}
+textarea{resize:vertical;width:100%;max-width:100%;min-width:100%;min-height:5.5rem;max-height:40vh}
 [hidden]{display:none!important}
 .gift img{cursor:zoom-in}
 .zoom{position:fixed;inset:0;z-index:20;display:flex;overflow:auto;background:#2b1500f2;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
@@ -127,7 +146,7 @@ body:not([data-season=classic]) h1+p{color:var(--ink)}
 <label class="m">也可以直接輸入<input id="due" type="datetime-local" required></label>
 <p class="m" id="hint"></p>
 <label>膠囊裡的文字或網址<textarea id="text" rows="3"></textarea></label>
-<label>連結的名稱（可不填，會顯示在預覽卡片上）<input id="lname" maxlength="60" placeholder="例如：給自己的那首歌"></label>
+<label>連結的標題（可不填，會顯示在預覽卡片上）<input id="lname" maxlength="60" placeholder="例如：給自己的那首歌"></label>
 <label>圖片、音樂或影片（可不放，50 MB 以內）<input id="img" type="file" accept="image/*,audio/*,video/*"></label>
 <label id="rmrow" hidden><input type="checkbox" id="rm" style="width:auto"> 移除原本的檔案</label>
 <button id="go">封存膠囊</button>
@@ -173,6 +192,7 @@ if(!(due>now))return say('截止時間要晚於現在。');
 if(!text&&!file&&!editing)return say('膠囊還是空的，放一點文字、網址或檔案吧。');
 if(file&&!/^(image|audio|video)\//.test(file.type))return say('只能放圖片、音樂或影片檔。');
 if(file&&file.size>5e7)return say('檔案超過 50 MB，請換小一點的，或改貼網址。');
+if(giftMode)return text?shareCode({id:now,title:$('title').value,due,text,lname:$('lname').value.trim(),from:$('from').value.trim()}):say('禮物膠囊要放文字或網址。');
 if(editing)return saveEdit(e.submitter,due,text,file,say);
 const btn=e.submitter,title=$('title').value;btn.disabled=true;say('封存中…');
 try{if(file)await store('readwrite',s=>s.put(file,now))}catch(e){btn.disabled=false;return say('檔案存不進去：空間不足或瀏覽器不允許。')}
@@ -188,9 +208,9 @@ function linkCard(url,name){let host=url,path='';try{const u=new URL(url);host=u
 const[,icon,site]=[[/youtu\.?be/,'🎬','YouTube'],[/spotify/,'🎧','Spotify'],[/instagram/,'📷','Instagram'],[/netflix/,'🍿','Netflix'],[/google\..*maps|maps\.(google|app)/,'🗺️','地圖']].find(r=>r[0].test(url))||[0,'🔗',host];
 const a=el('a','','link'),body=el('span');a.href=url;a.target='_blank';a.rel='noopener';body.append(el('b',name||site),el('small',host+(path.length>1?path:'')));a.append(el('span',icon),body);return a}
 let editing=0;
-function editUI(){$('go').textContent=editing?'儲存修改':'封存膠囊';$('cancel').hidden=$('rmrow').hidden=!editing}
+function editUI(){$('go').textContent=editing?'儲存修改':giftMode?'🎀 封存禮物膠囊':'封存膠囊';tabs.hidden=preview.hidden=!!editing;$('cancel').hidden=$('rmrow').hidden=!editing}
 $('f').addEventListener('reset',()=>{editing=0;$('msg').textContent='';editUI()});
-function startEdit(c){$('f').reset();editing=c.id;$('title').value=c.title;$('text').value=c.text;$('lname').value=c.lname||'';setDue(new Date(c.due));editUI();$('msg').textContent=c.kind||c.img?'沒選新檔案的話，會保留原本的檔案。':'';$('f').scrollIntoView({behavior:'smooth'})}
+function startEdit(c){setMode(false);$('f').reset();editing=c.id;$('title').value=c.title;$('text').value=c.text;$('lname').value=c.lname||'';setDue(new Date(c.due));editUI();$('msg').textContent=c.kind||c.img?'沒選新檔案的話，會保留原本的檔案。':'';$('f').scrollIntoView({behavior:'smooth'})}
 async function saveEdit(btn,due,text,file,say){const c=caps.find(x=>x.id===editing),ok=()=>c&&caps.includes(c)&&c.state=='active'&&(c.edits||0)<2&&Date.now()<c.open,no='這顆膠囊已經不能編輯了。';
 if(!ok())return say(no);
 const rm=$('rm').checked,keep=!rm&&(c.kind||c.img);
@@ -211,7 +231,8 @@ a.append(el('h2',c.title),cap);
 if(c.state=='active'){c.time=el('p','','time');c.note=el('p','','m');c.btn=el('button','我完成了');c.btn.onclick=()=>complete(c);a.append(el('p','⏰ 到期：'+new Date(c.due).toLocaleString('zh-TW',{year:'numeric',month:'numeric',day:'numeric',weekday:'short',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}),'due'),c.time,c.note,c.btn)}
 if(c.state=='opened'){a.className='opening';const g=el('div','','gift');c.text.split(/(https?:\/\/[^\s]+)/).forEach((s,i)=>{if(i%2){const l=el('a',s);l.href=s;l.target='_blank';l.rel='noopener';g.append(l)}else g.append(s)});c.text.match(/https?:\/\/[^\s]+/g)?.forEach((u,i)=>g.append(linkCard(u,i?'':c.lname)));if(c.img){const m=el('img');m.src=c.img;m.alt='膠囊裡的圖片';g.append(el('br'),m)}if(c.kind){const type=c.kind.split('/')[0],m=el(type=='image'?'img':type);m.controls=true;m.playsInline=true;m.alt='膠囊裡的圖片';const lost=()=>m.replaceWith(el('p','這個檔案讀不到了。','m'));store('readonly',s=>s.get(c.id)).then(b=>{if(b)m.src=URL.createObjectURL(b);else lost()}).catch(lost);g.append(el('br'),m)}a.append(g)}
 if(c.state=='gone')a.append(el('p','時間過了，裡面的東西已經銷毀。下一顆可以把任務切小一點。','m'));
-if(c.state=='active'){const left=2-(c.edits||0),ed=el('button',left>0?'編輯（剩 '+left+' 次）':'編輯次數已用完','q');ed.disabled=left<=0;ed.onclick=()=>startEdit(c);c.ed=ed;a.append(el('br'),ed)}
+if(c.state=='active'&&!c.gift){const left=2-(c.edits||0),ed=el('button',left>0?'編輯（剩 '+left+' 次）':'編輯次數已用完','q');ed.disabled=left<=0;ed.onclick=()=>startEdit(c);c.ed=ed;a.append(el('br'),ed)}
+if(c.gift){a.dataset.present=1;a.append(el('p','🎀 來自'+(c.from?' '+c.from+' ':'神祕人')+'的膠囊','m'))}
 const del=el('button','刪除這顆膠囊','q');del.onclick=()=>{if(del.dataset.sure){caps=caps.filter(x=>x!==c);drop(c.id);save();draw()}else{del.dataset.sure=1;del.textContent='再按一次確認刪除'}};
 a.append(el('br'),del);return a}));tick()}
 function tick(){const n=Date.now();caps.forEach(c=>{
@@ -230,7 +251,7 @@ const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const orbs=Array.from({length:9},(_,i)=>{const r=i<4?[48,80,96,64][i]:14+Math.random()*24,n=el('div','','orb');n.style.width=n.style.height=r*2+'px';n.style.background=['#ffffff55','#fff38a80','#ff6a0066','#ffffff4d'][i%4];document.body.append(n);return{n,r,x:Math.random()*innerWidth,y:Math.random()*innerHeight,vx:Math.random()-.5,vy:Math.random()-.5}});
 let held=null,last=0;
 function drift(){for(const o of orbs){if(o!==held&&!calm){o.x+=o.vx;o.y+=o.vy;if(Math.hypot(o.vx,o.vy)>.7){o.vx*=.97;o.vy*=.97}if(o.x<0||o.x>innerWidth){o.vx*=-1;o.x=Math.max(0,Math.min(innerWidth,o.x))}if(o.y<0||o.y>innerHeight){o.vy*=-1;o.y=Math.max(0,Math.min(innerHeight,o.y))}}o.n.style.transform=`translate(${o.x-o.r}px,${o.y-o.r}px)`}requestAnimationFrame(drift)}
-const free=e=>!e.target.closest('form,article,button,select,a,.zoom,.logo');
+const free=e=>!e.target.closest('form,article,button,select,dialog,a,.zoom,.logo');
 const under=(x,y)=>orbs.find(o=>Math.hypot(o.x-x,o.y-y)<o.r+8);
 document.addEventListener('touchstart',e=>{const t=e.touches[0];if(free(e)&&under(t.clientX,t.clientY))e.preventDefault()},{passive:false});
 document.addEventListener('pointerdown',e=>{if(free(e)){held=under(e.clientX,e.clientY)||null;if(held){e.preventDefault();held.n.classList.add('held');held.vx=held.vy=0}}
@@ -287,6 +308,37 @@ pile.forEach(p=>paint(p));flakes.forEach(p=>paint(p,p.drop?tx:cx))}mx=my=-999;re
 for(const t of['pointermove','pointerdown','touchmove'])addEventListener(t,e=>{const p=e.touches?e.touches[0]:e;mx=p.clientX;my=p.clientY},{passive:true});
 const menu=el('select');menu.setAttribute('aria-label','選擇主題');for(const k in THEMES){const o=el('option',THEMES[k].n);o.value=k;menu.append(o)}menu.onchange=()=>setSeason(menu.value);bar.prepend(menu);
 let savedSeason;try{savedSeason=localStorage.getItem('season')}catch(e){}top2.width=cv.width;top2.height=cv.height;setSeason(savedSeason);menu.value=season;fall();
+const STEPS=[['#title','寫下任務','先寫下想完成的那件事，越具體越好。'],['#pick','選截止時間','點快捷按鈕或日曆，也可以手動輸入。'],['#text','放進獎勵','寫一段話或貼網址，打開膠囊時才看得到。'],['#img','加點驚喜','給自己的膠囊可放一個圖片、音樂或影片，50 MB 以內。'],['.tabs','給自己或送朋友','送朋友只能放文字和網址。'],['#go','封存膠囊','給自己的膠囊封存後開始倒數。開放前最多能編輯 2 次。'],['#from','送禮署名','填上你是誰；不填會顯示「神祕人」。',true],['#go','封存禮物膠囊','按下後產生代碼，複製傳給朋友。你這邊不會留存。',true],['#inbox','接收朋友的膠囊','貼上代碼再收下。要在截止時間前接收，同一顆只能收一次。'],['#list article','完成與打開','完成按鈕接近截止時間才開放。點「我完成了」馬上打開；逾時沒按就銷毀，無法復原。'],['.snd','工具列','開關音樂與音效、切換主題。'],['','小提醒','膠囊只存在這台裝置的瀏覽器。清除瀏覽資料可能讓它消失，重要檔案請另外留一份。']];
+const tour=el('dialog','','tour'),spot=el('div','','spot'),tip=el('div','','tip'),head=el('h2'),body=el('p'),count=el('p','','m');let at_=0,target=null;
+const prev=el('button','上一步'),next=el('button'),skip=el('button','結束導覽','q');
+function show(i){at_=i;const[sel,t,d,gift]=STEPS[i];if(!editing)setMode(!!gift);target=sel?document.querySelector(sel):null;head.textContent=t;body.innerHTML=(d+(sel&&!target?'（封存第一顆膠囊後，會出現在表單下方。）':'')).replace(/完成按鈕|接近截止時|截止時間|50 MB 以內|最多能編輯 2 次|我完成了|馬上打開|逾時沒按|銷毀|無法復原|只存在這台裝置的瀏覽器|清除瀏覽資料|另外留一份|神祕人|只能收一次|不會留存/g,'<b class="key">$&</b>');count.textContent=(i+1)+' / '+STEPS.length;prev.disabled=!i;next.textContent=i==STEPS.length-1?'知道了':'下一步';if(target){target.style.scrollMargin='12px';target.scrollIntoView({block:target.offsetHeight>innerHeight*.4?'start':'center',behavior:'instant'})}}
+function follow(){if(!tour.open)return;const r=target?.getBoundingClientRect(),h=tip.offsetHeight;spot.style.cssText=r?`left:${r.left-6}px;top:${r.top-6}px;width:${r.width+12}px;height:${r.height+12}px`:'left:50%;top:50%;width:0;height:0;border:0';
+const top=!r?(innerHeight-h)/2:innerHeight-r.bottom>h+20?r.bottom+12:r.top>h+20?r.top-h-12:innerHeight-h-12;tip.style.top=Math.max(8,top)+'px';requestAnimationFrame(follow)}
+prev.onclick=()=>show(at_-1);next.onclick=()=>at_<STEPS.length-1?show(at_+1):tour.close();skip.onclick=()=>tour.close();
+tip.append(count,head,body,prev,' ',next,el('br'),skip);tour.append(spot,tip);document.body.append(tour);
+const help=el('button','❓');help.setAttribute('aria-label','使用說明');let before=false;tour.onclose=()=>{if(!editing)setMode(before)};help.onclick=()=>{before=giftMode;tour.showModal();show(0);follow()};bar.prepend(help);
+const box=el('dialog'),boxTitle=el('h2'),boxNote=el('p','','m'),codeArea=el('textarea'),ok=el('button','','small'),shutBox=el('button','關閉','q');codeArea.rows=5;shutBox.onclick=()=>box.close();box.append(boxTitle,boxNote,codeArea,ok,' ',shutBox);document.body.append(box);
+function openBox(title,note,value,label,act){boxTitle.textContent=title;boxNote.textContent=note;codeArea.value=value;codeArea.readOnly=!!value;ok.textContent=label;ok.onclick=act;box.showModal()}
+const pipe=async(bytes,t)=>new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(t)).arrayBuffer());
+async function pack(c){const rand=Array.from(crypto.getRandomValues(new Uint8Array(6)),n=>(n%36).toString(36)).join('');let data=new TextEncoder().encode(JSON.stringify([rand,Math.round(c.due/6e4),c.title,c.text,c.lname,c.from])),mark='P';
+try{const z=await pipe(data,new CompressionStream('deflate-raw'));if(z.length<data.length){data=z;mark='Z'}}catch(e){}
+return'R'+mark+btoa(Array.from(data,b=>String.fromCharCode(b)).join('')).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
+async function unpack(code){code=code.replace(/\s/g,'');const old=code.startsWith('RC1.');let data=Uint8Array.from(atob(code.slice(old?4:2).replace(/-/g,'+').replace(/_/g,'/')),ch=>ch.charCodeAt(0));
+if(!old&&code[1]=='Z')data=await pipe(data,new DecompressionStream('deflate-raw'));const v=JSON.parse(new TextDecoder().decode(data));if(old)return v;const[id,m,title,text,lname,from]=v;return{id,due:m*6e4,title,text,lname,from}}
+async function shareCode(c){const code=await pack(c);
+openBox('🎁 膠囊代碼','把整串傳給朋友，對方要在截止時間前接收。',code,'複製代碼',async()=>{try{await navigator.clipboard.writeText(code);ok.textContent='已複製！'}catch(e){codeArea.select();boxNote.textContent='無法自動複製，請長按或按 Ctrl+C 複製選起來的文字。'}})}
+async function receive(){let d;const fail=m=>{boxNote.textContent=m};try{d=await unpack(codeArea.value);if(typeof d.title!='string'||typeof d.text!='string'||!Number.isFinite(d.due))throw 0}catch(e){return fail('代碼讀不出來，請確認有整串複製。')}
+if(!d.text)return fail('這顆膠囊裡沒有文字或網址。');const now=Date.now();if(d.due<=now)return fail('這顆膠囊已經過期了。');
+let got=[];try{got=JSON.parse(localStorage.getItem('received'))||[]}catch(e){}if(got.includes(d.id))return fail('這顆膠囊你已經接收過了。');
+caps.unshift({id:now,title:d.title.slice(0,60),due:d.due,open:d.due-windowOf(d.due-now),text:d.text,lname:String(d.lname||'').slice(0,60),kind:'',state:'active',gift:true,from:String(d.from||'').slice(0,20)});if(!save()){caps.shift();return fail('儲存失敗，請確認瀏覽器允許儲存。')}
+try{localStorage.setItem('received',JSON.stringify([...got,d.id]))}catch(e){}box.close();draw();sfx('seal');caps[0].node.scrollIntoView({behavior:'smooth'})}
+const inbox=el('button','🎁 接收朋友的膠囊','small');inbox.id='inbox';inbox.style.cssText='display:block;margin:1rem auto 0';inbox.onclick=()=>openBox('接收膠囊','把朋友給你的代碼貼在下面。','','收下膠囊',receive);$('f').before(inbox);
+let giftMode=false;
+const tabs=el('div','','tabs'),mine=el('button','💊 給自己'),theirs=el('button','🎀 送朋友'),preview=el('div'),pcap=el('div','','cap');mine.type=theirs.type='button';pcap.append(el('i'),el('i'));const hintText=el('p','','m');preview.append(pcap,hintText);preview.className='active';preview.style.textAlign='center';
+pcap.onclick=()=>{pcap.classList.add('wiggle');burst(pcap,8);setTimeout(()=>pcap.classList.remove('wiggle'),900)};
+function setMode(gift){if(editing)$('f').reset();giftMode=gift;mine.setAttribute('aria-pressed',!gift);theirs.setAttribute('aria-pressed',gift);if(gift)preview.dataset.present=1;else delete preview.dataset.present;hintText.textContent=gift?'送朋友只能送文字和網址，做好的代碼不會留在你這裡。':'給自己：封存後留在下方清單。';$('img').parentElement.hidden=gift;who.hidden=!gift;$('msg').textContent='';editUI()}
+mine.onclick=()=>setMode(false);theirs.onclick=()=>setMode(true);tabs.append(mine,theirs);const who=el('label','你是誰（可不填）'),from=el('input');from.id='from';from.maxLength=20;from.placeholder='不填就是神祕人';who.append(from);
+const keep=el('p','只存在這個瀏覽器，清除資料會消失，重要檔案請備份。','m');keep.style.textAlign='center';$('go').before(preview,tabs,who);$('go').after(keep);setMode(false);
 picker();draw();setInterval(tick,500);
 </script>
 </body>
