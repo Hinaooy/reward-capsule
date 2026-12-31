@@ -4,6 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>獎勵膠囊</title>
+<meta property="og:title" content="💊 獎勵膠囊">
+<meta property="og:description" content="完成任務才能打開的小獎勵，點開看看！">
+<meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text x='50' y='.9em' font-size='90' text-anchor='middle'>💊</text></svg>">
 <link href="https://fonts.googleapis.com/css2?family=Chiron+GoRound+TC:wght@500;700;900&family=Huninn&display=swap" rel="stylesheet">
 <meta name="claude:search" content="獎勵膠囊是一個任務倒數小工具：把文字、網址、圖片、音樂或影片封進膠囊，在截止前按下完成就立刻打開；錯過就銷毀。適合需要一點動力的人。">
@@ -54,9 +57,9 @@ article{text-align:center;overflow:hidden;animation:pop .5s}h2{margin:0;font-siz
 body{background:linear-gradient(160deg,#ff8c1a,#ffab24 45%,#ffc93c) fixed;min-height:100vh}
 body::before{background:radial-gradient(circle at 10% 15%,#ffffff40 0 3rem,#0000 3.1rem),radial-gradient(circle at 92% 28%,#fff38a66 0 5rem,#0000 5.1rem),radial-gradient(circle at 8% 78%,#ff6a0055 0 6rem,#0000 6.1rem),radial-gradient(circle at 85% 90%,#ffffff38 0 4rem,#0000 4.1rem)}
 :root{--card:#fffaf0;--ink:#4a2405;--mute:#8a4f1d;--a:#ff7a00;--line:#ffe2ad;--sh:#c95600}
-h1{color:#fff;font-size:2.8rem;text-shadow:0 5px 0 #d96200}h1+p{color:#4a2405;font-size:1rem}
+h1{color:#fff;font-size:2.8rem;text-shadow:0 5px 0 #d96200}h1+p{color:var(--ink);font-size:1rem}
 form,article{border:2px solid #fff;box-shadow:0 20px 45px -18px #8a360099,inset 0 -6px 0 #ffedc7}
-input,textarea{background:#fff;border-color:#ffe2ad}
+input,textarea{background:#fff;border-color:var(--line)}
 button:not(.q):enabled{background-image:linear-gradient(#ffffff55,#fff0 55%)}
 #f>button{font-size:1.2rem}
 #img{border-style:dashed;padding:.9rem}
@@ -66,7 +69,7 @@ button:not(.q):enabled{background-image:linear-gradient(#ffffff55,#fff0 55%)}
 .quick{grid-template-columns:repeat(4,1fr)}.cal{grid-template-columns:repeat(7,1fr)}.times{grid-template-columns:repeat(4,1fr)}
 .pick button{width:100%;margin:0;padding:.35rem 0;font-size:.9rem;box-shadow:none;background-color:#fff;color:var(--ink)}
 .pick button.on{background-color:var(--a);color:#3d1c00;box-shadow:0 3px 0 var(--sh)}
-.pick button:disabled{background:none;color:#c49a70}
+.pick button:disabled{background:none;color:var(--mute);opacity:.4}
 .link{display:flex;gap:.8rem;align-items:center;margin-top:.7rem;padding:.8rem 1rem;border-radius:1.2rem;background:#fff;border:2px solid var(--line);text-align:left;text-decoration:none;white-space:normal}
 .link>span:first-child{font-size:1.8rem}.link>span+span{min-width:0}.link b,.link small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.link small{color:var(--mute)}
 .logo{cursor:pointer;line-height:1.2;margin-bottom:.6rem}.logo svg{display:block;margin:auto;overflow:visible}
@@ -79,12 +82,12 @@ body::before{display:none}
 .orb{position:fixed;left:0;top:0;border-radius:50%;z-index:-1;pointer-events:none}
 .orb.held{box-shadow:0 0 0 4px #fff9}
 html,body{cursor:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='32' height='32' stroke='%237a3300' stroke-width='2'><g transform='rotate(-45 16 16)'><path d='M10 16V7a6 6 0 0 1 12 0v9z' fill='%23ff6b1a'/><path d='M10 16h12v9a6 6 0 0 1-12 0z' fill='%23ffd233'/><path d='M13 12V7' stroke='white'/></g></svg>") 5 5,auto}
-button:enabled,a[href],.cap,.logo{cursor:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='32' height='32' stroke='%237a3300' stroke-width='2' stroke-linejoin='round'><g transform='rotate(-45 16 16)'><path d='M10 16V7a6 6 0 0 1 12 0v9z' fill='%23ff6b1a'/><path d='M10 16h12v9a6 6 0 0 1-12 0z' fill='%23ffd233'/></g><path d='M24 17l2 5 5 1-4 3 1 5-4-3-5 3 2-5-4-3 5-1z' fill='%23fff06a'/></svg>") 5 5,pointer}
+button:enabled,a[href],.cap,.logo,summary,.clock{cursor:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='32' height='32' stroke='%237a3300' stroke-width='2' stroke-linejoin='round'><g transform='rotate(-45 16 16)'><path d='M10 16V7a6 6 0 0 1 12 0v9z' fill='%23ff6b1a'/><path d='M10 16h12v9a6 6 0 0 1-12 0z' fill='%23ffd233'/></g><path d='M24 17l2 5 5 1-4 3 1 5-4-3-5 3 2-5-4-3 5-1z' fill='%23fff06a'/></svg>") 5 5,pointer}
 .ring{position:fixed;width:46px;height:46px;margin:-23px;border-radius:50%;border:3px solid #fff;pointer-events:none;z-index:30}
 .cap:hover{scale:1.08}
 textarea,input:not([type=file]):not([type=checkbox]){cursor:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='32' height='32' fill='none' stroke-linecap='round'><path d='M11 6q5 0 5 4q0-4 5-4M11 26q5 0 5-4q0 4 5 4M16 10v12' stroke='%237a3300' stroke-width='5'/><path d='M11 6q5 0 5 4q0-4 5-4M11 26q5 0 5-4q0 4 5 4M16 10v12' stroke='%23ffb020' stroke-width='2'/><circle cx='24' cy='16' r='3' fill='%23ff6b1a'/></svg>") 16 16,text}
 form,article{touch-action:pan-y}
-.snd{display:flex;justify-content:flex-end;gap:.5rem;padding:.8rem .8rem 0}.snd button{margin:0;padding:.35rem .9rem;font-size:.85rem;background-color:#fffaf0;box-shadow:0 3px 0 var(--sh)}.snd button[aria-pressed=false]{opacity:.65}
+.snd{display:flex;justify-content:flex-end;gap:.5rem;padding:.8rem .8rem 0}.snd button{margin:0;padding:.35rem .9rem;font-size:.85rem;background-color:var(--card);box-shadow:0 3px 0 var(--sh)}.snd button[aria-pressed=false]{opacity:.65}
 .sky{position:fixed;left:0;top:0;z-index:-1;pointer-events:none}
 .snd select{margin-right:auto;border-radius:99px;font:inherit;font-size:.85rem;background:#fffaf0;color:var(--ink);border:2px solid var(--line);padding:.3rem .6rem}
 [data-season=winter] .orb{background:radial-gradient(circle at 35% 30%,#fff 45%,#cfe8ff)!important;opacity:.85}
@@ -104,7 +107,7 @@ body:not([data-season=classic]) h1+p{color:var(--ink)}
 .snd{flex-wrap:wrap}
 dialog{width:min(92vw,28rem);max-height:85vh;overflow:auto;border:3px solid var(--line);border-radius:1.8rem;padding:1.2rem;background:var(--card);color:var(--ink)}
 dialog::backdrop{background:#2b1500aa}
-details{margin-top:.6rem;padding:.6rem .9rem;border-radius:1.1rem;background:var(--soft,#fff0cf)}summary{cursor:pointer}details p{font-size:.92rem}
+details{margin-top:.6rem;padding:.6rem .9rem;border-radius:1.1rem;background:var(--soft,#fff0cf)}details p{font-size:.92rem}
 dialog.tour{width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;border-radius:0;background:transparent;overflow:hidden}
 dialog.tour::backdrop{background:transparent}
 .spot{position:fixed;border:3px solid #fff;border-radius:1.4rem;box-shadow:0 0 0 200vmax #2b150099;pointer-events:none;transition:all .25s}
@@ -121,10 +124,10 @@ button.small,.tabs button{font-size:.88rem;padding:.35rem .9rem;box-shadow:0 3px
 .tabs{justify-content:center}.tabs button{flex:0 0 auto;width:auto}
 textarea{resize:vertical;width:100%;max-width:100%;min-width:100%;min-height:5.5rem;max-height:40vh}
 [hidden]{display:none!important}
-.optt{margin:.8rem 0 .3rem;font-size:.95rem}.dd{position:relative}
+#opts .dd button.ddb{background:var(--b);border-color:var(--b)}#opts{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;align-items:start}#opts>div{min-width:0}#opts .ddl{right:auto;min-width:100%;width:max-content}#graceF .ddl{left:auto;right:0}#opts .custom{gap:.3rem}#opts .custom input{padding-left:.5rem;padding-right:.3rem}#opts .custom .dd{flex:0 0 5.2rem}#opts .custom .ddl{left:auto;right:0}#opts .custom button.ddb{padding:.55rem .6rem;gap:.2rem}.num{position:relative;flex:1;min-width:0}.num input{height:100%;appearance:textfield;-moz-appearance:textfield}.num input::-webkit-inner-spin-button,.num input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}.num span{position:absolute;right:.45rem;top:50%;translate:0 -50%;display:flex;flex-direction:column}#opts .num button{width:1.5rem;margin:0;padding:.1rem 0;font-size:.65rem;line-height:1.1;background:none;box-shadow:none;color:var(--a)}#opts .num input{padding-right:1.9rem}.tip{max-height:calc(100% - 16px);overflow:auto}#sample{margin:.6rem 0 0;padding:.4rem .7rem;box-shadow:none;border:2px dashed var(--line)}#sample .cap{width:3rem;height:5.4rem;margin:1rem auto;cursor:default}#sample .cap i{border-radius:1.5rem 1.5rem .2rem .2rem}#sample .cap i+i{border-radius:.2rem .2rem 1.5rem 1.5rem;border-top-width:3px;background:var(--b)}#sample.open .cap i{transform:translate(-2.2rem,-.3rem) rotate(-40deg)}#sample.open .cap i+i{transform:translate(2.2rem,.3rem) rotate(-40deg)}#sample .stage{display:grid;place-items:center;min-height:3.2rem}#sample .stage>*{grid-area:1/1;transition:opacity .4s,transform .25s}#sample .fake{padding:.35rem 1.4rem;border-radius:99px;background:var(--a);color:#3d1c00;box-shadow:0 4px 0 var(--sh)}#sample .fake.press{transform:translateY(4px) scale(.94);box-shadow:none}#sample .gift{margin:0;padding:.5rem .8rem;animation:none;opacity:0;transform:scale(.6)}#sample.open .gift{opacity:1;transform:none}#sample.open .fake{opacity:0}.optt{margin:.8rem 0 .3rem;font-size:.9rem}.dd{position:relative}
 .dd button.ddb,.dd .ddl button.ddo{width:100%;margin:0;font-size:.95rem;box-shadow:none;background:var(--card);color:var(--ink);text-align:left}
 .dd button.ddb{display:flex;justify-content:space-between;align-items:center;gap:.6rem;border:2px solid var(--line);border-radius:1.2rem;padding:.55rem .9rem}.dd button.ddb::after{content:'▾';color:var(--a)}
-.ddl{position:absolute;left:0;right:0;top:calc(100% + .3rem);z-index:15;max-height:17rem;overflow:auto;padding:.35rem;background:var(--card);border:3px solid var(--line);border-radius:1.2rem;box-shadow:0 12px 30px -10px #0006;text-align:left}
+.ddl{position:absolute;left:0;right:0;top:calc(100% + .3rem);z-index:15;padding:.35rem;background:var(--card);border:3px solid var(--line);border-radius:1.2rem;box-shadow:0 12px 30px -10px #0006;text-align:left}
 .dd .ddl button.ddo{display:block;padding:.4rem .8rem;border-radius:.9rem}.dd .ddl button.ddo:hover{background:var(--soft,#fff0cf);transform:none}.dd .ddl button.ddo[aria-selected=true]{background:var(--a);color:#3d1c00}
 .snd .dd{margin-right:auto}.snd .dd .ddl{right:auto;min-width:11rem}.snd .dd button.ddb{border:0;border-radius:99px;font-size:.85rem;padding:.35rem .9rem;box-shadow:0 3px 0 var(--sh)}
 .custom{display:flex;gap:.5rem;margin-top:.5rem}.custom input{flex:1;min-width:0}.custom .dd{flex:0 0 7rem}article.rescue .time,article.rescue .m{color:#c4260a}
@@ -133,7 +136,7 @@ h2,b,.key{font-weight:700}.clock::before{content:'';position:absolute;inset:0;ba
 dialog.dt{width:min(94vw,22rem);max-height:94vh;text-align:center}.dt button{margin:0;padding:.35rem .7rem;font-size:.95rem;box-shadow:none}
 .dt .days{display:grid;grid-template-columns:repeat(7,1fr);gap:.25rem;align-items:center;margin:.6rem 0}.dt .days button{padding:.35rem 0;background-color:var(--soft,#fff0cf);color:var(--ink)}.dt .days button:disabled{background:none;color:var(--mute);opacity:.4}.dt .days button.on,.dt .seg button.on{background-color:var(--a);color:#3d1c00}
 .dt .seg{display:flex;justify-content:center;gap:.4rem;margin:.5rem 0}.dt .seg button{font-size:1.5rem;background-color:var(--soft,#fff0cf);color:var(--ink)}
-.clock{position:relative;width:min(16rem,100%);aspect-ratio:1;margin:.6rem auto;border-radius:50%;background:var(--soft,#fff0cf);border:3px solid var(--line);touch-action:none;user-select:none;cursor:pointer}
+.clock{position:relative;width:min(16rem,100%);aspect-ratio:1;margin:.6rem auto;border-radius:50%;background:var(--soft,#fff0cf);border:3px solid var(--line);touch-action:none;user-select:none}
 .clock span{position:absolute;width:2rem;height:2rem;line-height:2rem;margin:-1rem;border-radius:50%;font-size:1rem;z-index:1}.clock span{color:var(--mute)}.clock span.in{font-size:.95rem}.clock span.k{color:var(--ink);font-weight:700;font-size:1.25rem;opacity:1}.clock span.in.k{font-size:1.1rem}.clock span.on{background:var(--a);color:#3d1c00;font-weight:700;opacity:1;box-shadow:0 0 0 3px #fff,0 3px 10px #0006}
 .clock .hand{position:absolute;left:calc(50% - 2.5px);bottom:50%;width:5px;border-radius:3px;background:var(--a);transform-origin:bottom}.hand::before{content:'';position:absolute;top:-1rem;left:calc(2.5px - 1rem);width:2rem;height:2rem;border-radius:50%;background:var(--a);opacity:.45}.hand::after{content:'';position:absolute;bottom:-7px;left:-4.5px;width:14px;height:14px;border-radius:50%;background:var(--a)}
 article .from{margin:1.2rem 0 .2rem}article button.q{display:block;margin:.8rem auto 0}article button.q~button.q{margin-top:.2rem}
@@ -163,7 +166,7 @@ article .from{margin:1.2rem 0 .2rem}article button.q{display:block;margin:.8rem 
 <label class="m">也可以直接輸入<span class="typed"><input id="due" type="datetime-local" required><button type="button" id="cal" class="q" aria-label="選擇時間"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></button></span></label>
 <div id="opts"></div>
 <p class="m" id="hint"></p>
-<label>膠囊裡的文字或網址<textarea id="text" rows="3"></textarea></label>
+<label>膠囊裡的文字或網址<textarea id="text" rows="3" placeholder="親愛的膠囊大人您辛苦了，聽首歌好好放鬆一下吧~"></textarea></label>
 <label>連結的標題（可不填，會顯示在預覽卡片上）<input id="lname" maxlength="60" placeholder="例如：給自己的那首歌"></label>
 <label>圖片、音樂或影片（可不放，50 MB 以內）<input id="img" type="file" accept="image/*,audio/*,video/*"></label>
 <label id="rmrow" hidden><input type="checkbox" id="rm" style="width:auto"> 移除原本的檔案</label>
@@ -190,14 +193,14 @@ b.onclick=()=>{const show=list.hidden;list.hidden=!show;b.setAttribute('aria-exp
 document.addEventListener('click',e=>{if(!box.contains(e.target))shut()});
 box.onkeydown=e=>{if(e.key=='Escape'){shut();b.focus()}const k={ArrowDown:1,ArrowUp:-1}[e.key];if(!k)return;e.preventDefault();list.hidden=false;const all=items.map(x=>x[2]),n=all.indexOf(document.activeElement);all[(n+k+all.length)%all.length].focus()};
 shut();set(value);box.append(b,list);return{node:box,set,get:()=>chosen}}
-function timeField(id,title,opts,def){const wrap=el('div'),num=el('input'),custom=el('div','','custom');wrap.id=id;num.type='number';num.min=1;num.step=1;num.inputMode='numeric';num.placeholder='輸入數字';num.setAttribute('aria-label',title+'的數字');
+function timeField(id,title,opts,def){const wrap=el('div'),num=el('input'),custom=el('div','','custom');wrap.id=id;num.type='number';num.min=1;num.step=1;num.inputMode='numeric';num.placeholder='數字';num.setAttribute('aria-label',title+'的數字');
 const unit=menuOf('單位',[['1','分鐘'],['60','小時'],['1440','天']],'1',()=>hint());
 const menu=menuOf(title,opts,def,v=>{custom.hidden=v!='custom';hint()});num.oninput=()=>hint();num.onkeydown=e=>{if(e.key=='Enter')e.preventDefault()};
-custom.append(num,unit.node);custom.hidden=true;wrap.append(el('p',title,'optt'),menu.node,custom);$('opts').append(wrap);
+const box=el('div','','num'),arrows=el('span');for(const[t,d,l]of[['▲',1,'增加'],['▼',-1,'減少']]){const a=el('button',t,'q');a.type='button';a.setAttribute('aria-label',l);a.onclick=()=>{num.value=Math.max(1,(Number(num.value)||0)+d);hint()};arrows.append(a)}box.append(num,arrows);custom.append(box,unit.node);custom.hidden=true;wrap.append(el('p',title,'optt'),menu.node,custom);$('opts').append(wrap);
 return{get(){const v=menu.get();if(v=='auto')return null;if(v!='custom')return v*6e4;const n=Number(num.value);return Number.isInteger(n)&&n>0&&n<=1e5?n*unit.get()*6e4:NaN},
 set(ms){const min=ms==null?0:ms/6e4,v=ms==null?def:String(min),known=opts.some(o=>o[0]===v);menu.set(known?v:'custom');custom.hidden=known;num.value='';unit.set('1');if(!known){const u=min%1440==0?1440:min%60==0?60:1;unit.set(String(u));num.value=min/u}}}}
-const earlyF=timeField('earlyF','「我完成了」按鈕何時開放',[['auto','自動安排（依任務時間長短）'],['5','截止前 5 分鐘'],['30','截止前 30 分鐘'],['60','截止前 1 小時'],['720','截止前半天（12 小時）'],['1440','截止前 1 天'],['custom','自己設定提早時間…']],'auto');
-const graceF=timeField('graceF','逾期搶救時間',[['0','不保留，到期立刻銷毀'],['5','多給 5 分鐘'],['10','多給 10 分鐘'],['30','多給 30 分鐘'],['60','多給 1 小時'],['custom','自己設定搶救時間…']],'0');
+const earlyF=timeField('earlyF','完成按鈕開放時間',[['auto','自動安排'],['5','提早 5 分鐘'],['30','提早 30 分鐘'],['60','提早 1 小時'],['720','提早半天'],['1440','提早 1 天'],['custom','自己設定…']],'auto');
+const graceF=timeField('graceF','逾期搶救時間',[['0','到期即銷毀'],['5','多給 5 分鐘'],['10','多給 10 分鐘'],['30','多給 30 分鐘'],['60','多給 1 小時'],['custom','自己設定…']],'0');
 const openOf=(due,early,from)=>early==null?due-windowOf(due-from):Math.max(from,due-early);
 const endOf=c=>c.due+(c.grace||0);
 function hint(){const due=+new Date($('due').value),now=Date.now(),early=earlyF.get(),grace=graceF.get();let t='';
@@ -330,9 +333,9 @@ addEventListener('resize',()=>{const dh=innerHeight-cv.height;if(cv.width!=inner
 function setSeason(k){season=THEMES[k]?k:'classic';theme=THEMES[season];flakes=[];pile=[];heights=[];perch=[];document.querySelectorAll('form,article').forEach(n=>{n.h={};n.count=0});document.body.dataset.season=season;document.body.style.background=theme.bg?`linear-gradient(160deg,${theme.bg}) fixed`:'';for(const o of orbs){o.n.textContent={autumn:'🍁',spring:'🌸'}[season]||'';o.n.style.fontSize=o.r*1.3+'px'}skin();try{localStorage.setItem('season',season)}catch(e){}}
 const top2=el('canvas','','sky top'),tx=top2.getContext('2d'),sprite=el('canvas');document.body.append(top2);let perch=[];
 const PAL={winter:['#5fa6ee','#bfe0ff','#102f57','#3a5b85','#d3e7fb','#2f73bd','#f8fbff','#e4f1ff']};
-const cursorCSS=(document.querySelector('style').textContent.match(/^.*\{cursor:url.*$/gm)||[]).join('\n'),cur=el('style');document.head.append(cur);
+const cursorCSS=([...document.querySelectorAll('style')].map(x=>x.textContent).join('\n').match(/^.*\{cursor:url.*$/gm)||[]).join('\n'),cur=el('style');document.body.append(cur);
 function skin(){const v=PAL[season];['a','b','ink','mute','line','sh','card','soft'].forEach((k,i)=>v?document.body.style.setProperty('--'+k,v[i]):document.body.style.removeProperty('--'+k));
-const hex=c=>'%23'+c.slice(1);cur.textContent=v?cursorCSS.replaceAll('%237a3300',hex(v[2])).replaceAll('%23ff6b1a',hex(v[0])).replaceAll('%23ffd233',hex(v[1])).replaceAll('%23ffb020',hex(v[0])):'';
+const hex=c=>'%23'+c.slice(1);cur.textContent=v?cursorCSS.replaceAll('%237a3300',hex(v[2])).replaceAll('%23ff6b1a',hex(v[0])).replaceAll('%23ffd233',hex(v[1])).replaceAll('%23ffb020',hex(v[0])).replaceAll('%23fff06a',hex(v[6])):'';
 sprite.width=sprite.height=48;const g=sprite.getContext('2d');g.translate(24,24);g.beginPath();if(season=='autumn'){g.font='38px serif';g.textAlign='center';g.textBaseline='middle';g.fillText('🍁',0,0)}else if(season=='summer'){g.fillStyle='#e4fbffdd';g.strokeStyle='#fff';g.lineWidth=4;g.rect(-17,-17,34,34);g.fill();g.stroke()}else{g.fillStyle=season=='spring'?'#ffd0de':'#fff';g.ellipse(0,0,19,season=='spring'?12:19,0,0,7);g.fill()}}
 const col=x=>Math.max(0,x/12|0);
 function paint(p,c=cx){const d=p.s*2.6;c.save();c.translate(p.x,p.y);c.rotate(p.a);c.drawImage(sprite,-d/2,-d/2,d,d);c.restore()}
@@ -350,33 +353,40 @@ pile.forEach(p=>paint(p));flakes.forEach(p=>paint(p,p.drop?tx:cx))}mx=my=-999;re
 for(const t of['pointermove','pointerdown','touchmove'])addEventListener(t,e=>{const p=e.touches?e.touches[0]:e;mx=p.clientX;my=p.clientY},{passive:true});
 const menu=menuOf('選擇主題',Object.entries(THEMES).map(([k,t])=>[k,t.n]),'classic',setSeason);bar.prepend(menu.node);
 let savedSeason;try{savedSeason=localStorage.getItem('season')}catch(e){}top2.width=cv.width;top2.height=cv.height;setSeason(savedSeason);menu.set(season);fall();
-const STEPS=[['#title','寫下任務','先寫下想完成的那件事，越具體越好。'],['#pick','選截止時間','點快捷按鈕或日曆。也可以在下方輸入框打字，或點框裡的圖示用時鐘選時間。'],['#earlyF','完成按鈕何時開放','預設「自動安排」，依任務時間長短決定。也可以指定截止前多久開放，或自己填寫。'],['#graceF','逾期搶救時間','預設到期立刻銷毀。想留一點餘地，可以設定逾期後的搶救時間，或自己填寫。'],['#text','放進獎勵','寫一段話或貼網址，打開膠囊時才看得到。'],['#img','加點驚喜','給自己的膠囊可放一個圖片、音樂或影片，50 MB 以內。'],['.tabs','給自己或送朋友','送朋友只能放文字和網址。'],['#go','封存膠囊','給自己的膠囊封存後開始倒數。開放前最多能編輯 2 次。'],['#from','送禮署名','填上你是誰；不填會顯示「神秘人」。',true],['#go','封存禮物膠囊','按下後產生代碼，複製傳給朋友。你這邊不會留存。',true],['#inbox','接收朋友的膠囊','貼上代碼再收下。要在截止時間前接收，同一顆只能收一次。'],['#list article','完成與打開','完成按鈕開放後，點「我完成了」馬上打開。有設定搶救時間的話，超過截止時間還能在搶救倒數內按下；時間用完就銷毀，無法復原。'],['.snd','工具列','開關音樂與音效、切換主題。'],['','小提醒','膠囊只存在這台裝置的瀏覽器。清除瀏覽資料可能讓它消失，重要檔案請另外留一份。']];
+const STEPS=[['#title','寫下任務','寫下想完成的事。\n越具體越好。'],['#pick','選截止時間','點快捷按鈕或日曆，\n也能打字或用時鐘選。'],['#earlyF','完成按鈕何時開放','預設自動安排，\n也可以自己指定。'],['#graceF','逾期搶救時間','預設到期立刻銷毀，\n也可以多給一點時間。'],['#text','放進獎勵','寫一段話或貼網址，\n打開膠囊才看得到。'],['#img','加點驚喜','可放圖片、音樂或影片，\n50 MB 以內。'],['.tabs','給自己或送朋友','選「給自己」或「送朋友」。\n送朋友只能放文字和網址。'],['#go','封存膠囊','封存後開始倒數。\n開放前最多能編輯 2 次。'],['#from','送禮署名','填上你是誰，\n不填會顯示「神秘人」。',true],['#go','封存禮物膠囊','產生邀請訊息傳給朋友，\n你這邊不會留存。',true],['#inbox','接收朋友的膠囊','點邀請連結就能收下。\n截止前有效，只能收一次。'],['#sample','完成與打開','按「我完成了」打開膠囊。\n搶救時間過了還沒按，\n就會自動銷毀。'],['.snd','工具列','開關音樂、音效，\n切換主題。'],['','小提醒','膠囊只存在這台裝置的瀏覽器。\n清除瀏覽資料可能讓它消失。\n重要檔案請另外留一份。'],['','不同裝置','電腦和手機的互動動畫，\n會有點不一樣哦～\n歡迎玩玩看，找找小彩蛋！']];
 const tour=el('dialog','','tour'),spot=el('div','','spot'),tip=el('div','','tip'),head=el('h2'),body=el('p'),count=el('p','','m');let at_=0,target=null;
 const prev=el('button','上一步'),next=el('button'),skip=el('button','結束導覽','q');
-function show(i){at_=i;const[sel,t,d,gift]=STEPS[i];if(!editing)setMode(!!gift);target=sel?document.querySelector(sel):null;head.textContent=t;body.innerHTML=(d+(sel&&!target?'（封存第一顆膠囊後，會出現在表單下方。）':'')).replace(/完成按鈕|搶救時間|搶救倒數|自動安排|截止時間|50 MB 以內|最多能編輯 2 次|我完成了|馬上打開|逾時沒按|銷毀|無法復原|只存在這台裝置的瀏覽器|清除瀏覽資料|另外留一份|神秘人|只能收一次|不會留存/g,'<b class="key">$&</b>');count.textContent=(i+1)+' / '+STEPS.length;prev.disabled=!i;next.textContent=i==STEPS.length-1?'知道了':'下一步';if(target){target.style.scrollMargin='12px';target.scrollIntoView({block:target.offsetHeight>innerHeight*.4?'start':'center',behavior:'instant'})}}
+function example(on){$('sample')?.remove();if(!on)return;const a=el('article'),cap=el('div','','cap'),stage=el('div','','stage'),fake=el('span','我完成了','fake'),g=el('div','🎉 獎勵自己看一集PLAVE直播！','gift');a.id='sample';cap.append(el('i'),el('i'));stage.append(fake,g);a.append(el('h2','寫完報告'),cap,stage);body.after(a);
+let t=0;const timer=setInterval(()=>{if(!a.isConnected)return clearInterval(timer);t=(t+1)%12;fake.classList.toggle('press',t==3);a.classList.toggle('open',t>=4)},400)}
+function show(i){at_=i;const[sel,t,d,gift]=STEPS[i];if(!editing)setMode(!!gift);example(sel=='#sample');target=sel&&sel!='#sample'?document.querySelector(sel):null;head.textContent=t;body.innerHTML=(d+(sel&&sel!='#sample'&&!target?'（封存第一顆膠囊後，會出現在表單下方。）':'')).replace(sel=='#sample'?/我完成了|銷毀/g:/完成按鈕|搶救時間|搶救倒數|自動安排|截止時間|50 MB 以內|最多能編輯 2 次|我完成了|馬上打開|逾時沒按|銷毀|無法復原|只存在這台裝置的瀏覽器|清除瀏覽資料|另外留一份|神秘人|只能收一次|不會留存/g,'<b class="key">$&</b>').replace(/\n/g,'<br>');count.textContent=(i+1)+' / '+STEPS.length;prev.disabled=!i;next.textContent=i==STEPS.length-1?'知道了':'下一步';if(target){target.style.scrollMargin='12px';target.scrollIntoView({block:target.offsetHeight>innerHeight*.4?'start':'center',behavior:'instant'})}}
 function follow(){if(!tour.open)return;const r=target?.getBoundingClientRect(),h=tip.offsetHeight;spot.style.cssText=r?`left:${r.left-6}px;top:${r.top-6}px;width:${r.width+12}px;height:${r.height+12}px`:'left:50%;top:50%;width:0;height:0;border:0';
 const top=!r?(innerHeight-h)/2:innerHeight-r.bottom>h+20?r.bottom+12:r.top>h+20?r.top-h-12:innerHeight-h-12;tip.style.top=Math.max(8,top)+'px';requestAnimationFrame(follow)}
 prev.onclick=()=>show(at_-1);next.onclick=()=>at_<STEPS.length-1?show(at_+1):tour.close();skip.onclick=()=>tour.close();
 tip.append(count,head,body,prev,' ',next,el('br'),skip);tour.append(spot,tip);document.body.append(tour);
-const help=el('button','❓');help.setAttribute('aria-label','使用說明');let before=false;tour.onclose=()=>{if(!editing)setMode(before)};help.onclick=()=>{before=giftMode;tour.showModal();show(0);follow()};bar.prepend(help);
+const help=el('button','❓');help.setAttribute('aria-label','使用說明');let before=false;tour.onclose=()=>{example(false);if(!editing)setMode(before)};help.onclick=()=>{before=giftMode;tour.showModal();show(0);follow()};bar.prepend(help);
 const box=el('dialog'),boxTitle=el('h2'),boxNote=el('p','','m'),codeArea=el('textarea'),ok=el('button','','small'),shutBox=el('button','關閉','q');codeArea.rows=5;shutBox.onclick=()=>box.close();box.append(boxTitle,boxNote,codeArea,ok,' ',shutBox);document.body.append(box);
-function openBox(title,note,value,label,act){boxTitle.textContent=title;boxNote.textContent=note;codeArea.value=value;codeArea.readOnly=!!value;ok.textContent=label;ok.onclick=act;box.showModal()}
+function openBox(title,note,value,label,act){boxTitle.textContent=title;boxNote.textContent=note;codeArea.value=value;codeArea.readOnly=!!value;ok.textContent=label;ok.onclick=act;send.hidden=true;box.showModal()}
+const send=el('button','📤 分享到 LINE 等','small');send.hidden=true;shutBox.before(send,' ');
 const pipe=async(bytes,t)=>new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(t)).arrayBuffer());
 async function pack(c){const rand=Array.from(crypto.getRandomValues(new Uint8Array(6)),n=>(n%36).toString(36)).join('');let data=new TextEncoder().encode(JSON.stringify([rand,Math.round(c.due/6e4),c.title,c.text,c.lname,c.from,c.early==null?null:c.early/6e4,(c.grace||0)/6e4])),mark='P';
 try{const z=await pipe(data,new CompressionStream('deflate-raw'));if(z.length<data.length){data=z;mark='Z'}}catch(e){}
 return'R'+mark+btoa(Array.from(data,b=>String.fromCharCode(b)).join('')).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
-async function unpack(code){code=code.replace(/\s/g,'');const old=code.startsWith('RC1.');let data=Uint8Array.from(atob(code.slice(old?4:2).replace(/-/g,'+').replace(/_/g,'/')),ch=>ch.charCodeAt(0));
+async function unpack(code){if(/[^\w.\-\s]/.test(code))code=(code.match(/#g=([\w.-]+)/)||code.match(/\b(R[PZ][\w-]{16,}|RC1\.[\w-]+)/)||[,code])[1];code=code.replace(/\s/g,'');const old=code.startsWith('RC1.');let data=Uint8Array.from(atob(code.slice(old?4:2).replace(/-/g,'+').replace(/_/g,'/')),ch=>ch.charCodeAt(0));
 if(!old&&code[1]=='Z')data=await pipe(data,new DecompressionStream('deflate-raw'));const v=JSON.parse(new TextDecoder().decode(data));if(old)return v;const[id,m,title,text,lname,from,early,grace]=v;return{id,due:m*6e4,title,text,lname,from,early,grace}}
 async function shareCode(c){const code=await pack(c);
-openBox('🎁 膠囊代碼','把整串傳給朋友，對方要在截止時間前接收。',code,'複製代碼',async()=>{let done=false;try{await navigator.clipboard.writeText(code);done=true}catch(e){codeArea.focus();codeArea.select();codeArea.setSelectionRange(0,code.length);try{done=document.execCommand('copy')}catch(e){}}
-if(done)ok.textContent='已複製！';else boxNote.textContent='無法自動複製，請長按或按 Ctrl+C 複製選起來的文字。'})}
+const web=location.protocol=='https:'&&!/claude|anthropic/.test(location.hostname),head=`🎀 ${c.from.trim()||'神秘人'}送你一顆獎勵膠囊！\n請在 ${when(c.due)} 前收下 👇\n`;
+const msg=web?head+location.origin+location.pathname+'?openExternalBrowser=1#g='+code:head+'打開獎勵膠囊網頁，按「接收朋友的膠囊」，貼上這整段訊息。\n'+code;
+openBox('🎁 膠囊邀請','把這段訊息傳給朋友，對方要在截止時間前接收。',msg,'複製邀請訊息',async()=>{let done=false;try{await navigator.clipboard.writeText(msg);done=true}catch(e){codeArea.focus();codeArea.select();codeArea.setSelectionRange(0,msg.length);try{done=document.execCommand('copy')}catch(e){}}
+if(done)ok.textContent='已複製！';else boxNote.textContent='無法自動複製，請長按或按 Ctrl+C 複製選起來的文字。'});
+send.hidden=!navigator.share;send.onclick=()=>navigator.share({text:msg}).catch(()=>{})}
+function invited(){const m=location.hash.match(/^#g=([\w.-]+)$/);if(!m)return;history.replaceState(null,'',location.pathname+location.search);if(box.open)box.close();openBox('🎁 有人送你一顆膠囊','按「收下膠囊」就能放進你的清單。',m[1],'收下膠囊',receive)}
 async function receive(){let d;const fail=m=>{boxNote.textContent=m};try{d=await unpack(codeArea.value);if(typeof d.title!='string'||typeof d.text!='string'||!Number.isFinite(d.due))throw 0}catch(e){return fail('代碼讀不出來，請確認有整串複製。')}
 if(!d.text)return fail('這顆膠囊裡沒有文字或網址。');const now=Date.now();if(d.due<=now)return fail('這顆膠囊已經過期了。');
 let got=[];try{got=JSON.parse(localStorage.getItem('received'))||[]}catch(e){}if(got.includes(d.id))return fail('這顆膠囊你已經接收過了。');
 const early=Number.isFinite(d.early)&&d.early>0?d.early*6e4:null,grace=Number.isFinite(d.grace)&&d.grace>0?d.grace*6e4:0;
 caps.unshift({id:now,title:d.title.slice(0,60),due:d.due,early,grace,open:openOf(d.due,early,now),text:d.text,lname:String(d.lname||'').slice(0,60),kind:'',state:'active',gift:true,from:String(d.from||'').slice(0,20)});if(!save()){caps.shift();return fail('儲存失敗，請確認瀏覽器允許儲存。')}
 try{localStorage.setItem('received',JSON.stringify([...got,d.id]))}catch(e){}box.close();draw();sfx('seal');caps[0].node.scrollIntoView({behavior:'smooth'})}
-const inbox=el('button','🎁 接收朋友的膠囊','small');inbox.id='inbox';inbox.style.cssText='display:block;margin:1rem auto 0';inbox.onclick=()=>openBox('接收膠囊','把朋友給你的代碼貼在下面。','','收下膠囊',receive);$('f').before(inbox);
+const inbox=el('button','🎁 接收朋友的膠囊','small');inbox.id='inbox';inbox.style.cssText='display:block;margin:1rem auto 0';inbox.onclick=()=>openBox('接收膠囊','把朋友給你的邀請訊息或代碼貼在下面。','','收下膠囊',receive);$('f').before(inbox);
 let giftMode=false;
 const tabs=el('div','','tabs'),mine=el('button','💊 給自己'),theirs=el('button','🎀 送朋友'),preview=el('div'),pcap=el('div','','cap');mine.type=theirs.type='button';pcap.append(el('i'),el('i'));const hintText=el('p','','m');preview.append(pcap,hintText);preview.className='active';preview.style.textAlign='center';
 pcap.onclick=()=>{pcap.classList.add('wiggle');burst(pcap,8);setTimeout(()=>pcap.classList.remove('wiggle'),900)};
@@ -399,7 +409,7 @@ face.onkeydown=e=>{const k={ArrowUp:1,ArrowRight:1,ArrowDown:-1,ArrowLeft:-1}[e.
 const done=btn('確定',()=>{const d=new Date(dv);if(!picked()&&d<=Date.now())d.setDate(d.getDate()+1);if(d<=Date.now())return warn.textContent='這個時間已經過了，請選晚一點。';setDue(d);dt.close()});
 dt.replaceChildren(el('h2','選時間'),head,face,warn,done,' ',btn('取消',()=>dt.close(),'q'));paintClock()}
 $('cal').onclick=()=>{dv=picked()||later(60);mode='h';timeStep();dt.showModal()};
-picker();draw();setInterval(tick,500);
+picker();draw();setInterval(tick,500);invited();addEventListener('hashchange',invited);
 </script>
 </body>
 </html>
